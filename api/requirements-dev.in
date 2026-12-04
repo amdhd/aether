@@ -3,5 +3,5 @@ pytest==9.2.0
 pytest-asyncio==1.5.0
 aiosqlite==0.22.1
 ruff==0.17.6
-pyyaml==6.0.3
+pyyaml==6.0.4
 fakeredis==2.40.0

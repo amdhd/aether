@@ -22,7 +22,7 @@ openai==2.54.0
 pgvector==0.5.1
 
 # Rate-limit shared store (used when REDIS_URL is set; HA multi-instance).
-redis==8.1.0
+redis==8.2.0
 
 # Distributed tracing (OpenTelemetry). Active only when TRACING_ENABLED; the app
 # auto-instruments FastAPI + SQLAlchemy + HTTPX and exports OTLP to the ADOT

@@ -57,7 +57,7 @@ jobs:
       # the build. Findings are also uploaded to the Security tab (SARIF).
       - name: Checkov
         id: checkov
-        uses: bridgecrewio/checkov-action@b17b606d6ec72bb8ba5721ad5b7e340b80a9fc39 # v12.3142.0
+        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12.3150.0
         with:
           directory: infra/terraform
           config_file: infra/terraform/.checkov.yaml
@@ -67,7 +67,7 @@ jobs:
 
       - name: Upload Checkov SARIF
         if: always()
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: checkov.sarif
           category: checkov
@@ -104,14 +104,14 @@ jobs:
         id: infracost_setup
         if: env.INFRACOST_API_KEY != ''
         continue-on-error: true
-        uses: infracost/actions/setup@a5783eb98adc93aa7a0049fce0abb06fdd30770a # v5.0.1
+        uses: infracost/actions/setup@57439dfedd082925ec2ea437469312b772518f17 # v5.0.2
         with:
           api-key: ${{ secrets.INFRACOST_API_KEY }}
           version: "0.10.45"
 
       - name: Setup Infracost (retry)
         if: env.INFRACOST_API_KEY != '' && steps.infracost_setup.outcome == 'failure'
-        uses: infracost/actions/setup@a5783eb98adc93aa7a0049fce0abb06fdd30770a # v5.0.1
+        uses: infracost/actions/setup@57439dfedd082925ec2ea437469312b772518f17 # v5.0.2
         with:
           api-key: ${{ secrets.INFRACOST_API_KEY }}
           version: "0.10.45"
@@ -226,7 +226,7 @@ jobs:
         run: gunzip -c "$RUNNER_TEMP/aether-api.tar.gz" | docker load
 
       - name: Configure AWS credentials (OIDC)
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
@@ -260,7 +260,7 @@ jobs:
       id-token: write # OIDC → AWS, no long-lived keys
     steps:
       - name: Configure AWS credentials (OIDC)
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}

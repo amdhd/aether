@@ -41,6 +41,11 @@ updates:
     directories: ["/api", "/web"]
     schedule:
       interval: weekly
+    # Stay on the Node 24 LTS line that web/.nvmrc, engines and CI pin.
+    # A runtime major is a deliberate, tested move; remove this when upgrading on purpose.
+    ignore:
+      - dependency-name: node
+        versions: [">=25"]
 
   - package-ecosystem: terraform
     directories:
